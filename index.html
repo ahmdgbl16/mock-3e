@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الاختبارات المركزية المحاكية — لغتي ورياضيات ثالث ابتدائي</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0e4d64}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;
+background:linear-gradient(120deg,#0b2a4a,#0e4d64,#0b6e5d,#7a5f1e,#8a4b12,#3d1d5e,#0b2a4a);
+background-size:400% 400%;animation:wave 26s ease-in-out infinite}
+@keyframes wave{0%{background-position:0% 50%}25%{background-position:50% 100%}50%{background-position:100% 50%}75%{background-position:50% 0%}100%{background-position:0% 50%}}
+.aurora{position:fixed;inset:-20%;pointer-events:none;z-index:0;filter:blur(60px);opacity:.5;
+background:radial-gradient(circle at 20% 30%,rgba(255,210,90,.55),transparent 42%),radial-gradient(circle at 82% 22%,rgba(64,224,208,.5),transparent 40%),radial-gradient(circle at 65% 85%,rgba(186,120,255,.45),transparent 45%);
+animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-3%,-2%) rotate(-2deg)}to{transform:translate(3%,3%) rotate(2deg) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 14px 30px}
+header{text-align:center;padding:26px 10px 6px}
+.salawat{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,233,168,.55);border-radius:999px;padding:7px 20px;font-size:17px;color:#ffe9a8}
+h1{font-size:clamp(26px,6vw,42px);margin:14px 0 4px;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.sub{font-size:clamp(16px,4vw,21px);color:#e8f6ff;margin:0 0 18px}
+.tabs{display:flex;gap:12px;justify-content:center;position:sticky;top:10px;z-index:5}
+.tab{flex:1;max-width:340px;border:3px solid transparent;border-radius:20px;padding:16px 8px;font-size:clamp(21px,5.5vw,29px);font-weight:800;font-family:inherit;color:#fff;cursor:pointer;opacity:.55;transform:scale(.96);transition:all .25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tab.lug{background:linear-gradient(135deg,#d97706,#f59e0b,#b45309)}
+.tab.mat{background:linear-gradient(135deg,#0f766e,#14b8a6,#0369a1)}
+.tab.active{opacity:1;transform:scale(1.03);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.45)}
+.tab small{display:block;font-size:15px;font-weight:600;opacity:.9;margin-top:2px}
+.panel{display:none;margin-top:22px}
+.panel.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel h2{text-align:center;font-size:clamp(20px,5vw,27px);margin:0 0 16px;color:#ffe9a8;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:#fff;border-radius:20px;padding:22px 10px 18px;text-align:center;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+.card:active{transform:scale(.96)}
+.card .num{font-size:44px;font-weight:900;line-height:1;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.card .lbl{font-size:19px;font-weight:700;margin-top:8px}
+.card .go{font-size:15px;color:#ffe9a8;margin-top:6px}
+#panel-lughati .card:nth-child(5n+1){background:linear-gradient(150deg,rgba(217,119,6,.75),rgba(180,83,9,.55))}
+#panel-lughati .card:nth-child(5n+2){background:linear-gradient(150deg,rgba(190,24,93,.7),rgba(157,23,77,.5))}
+#panel-lughati .card:nth-child(5n+3){background:linear-gradient(150deg,rgba(124,58,237,.7),rgba(91,33,182,.5))}
+#panel-lughati .card:nth-child(5n+4){background:linear-gradient(150deg,rgba(220,38,38,.68),rgba(153,27,27,.5))}
+#panel-lughati .card:nth-child(5n+5){background:linear-gradient(150deg,rgba(202,138,4,.75),rgba(161,98,7,.55))}
+#panel-math .card:nth-child(5n+1){background:linear-gradient(150deg,rgba(15,118,110,.78),rgba(17,94,89,.55))}
+#panel-math .card:nth-child(5n+2){background:linear-gradient(150deg,rgba(3,105,161,.78),rgba(12,74,110,.55))}
+#panel-math .card:nth-child(5n+3){background:linear-gradient(150deg,rgba(21,128,61,.72),rgba(22,101,52,.52))}
+#panel-math .card:nth-child(5n+4){background:linear-gradient(150deg,rgba(8,145,178,.78),rgba(21,94,117,.55))}
+#panel-math .card:nth-child(5n+5){background:linear-gradient(150deg,rgba(79,70,229,.7),rgba(55,48,163,.52))}
+.qrbox{margin:30px auto 6px;max-width:340px;text-align:center;background:rgba(255,255,255,.94);color:#123;border-radius:24px;padding:20px 16px 16px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.qrbox .qrt{font-size:20px;font-weight:800;margin-bottom:12px}
+#qr{display:flex;justify-content:center}
+#qr svg{width:190px;height:190px}
+.qrbox a{display:block;margin-top:12px;font-size:16px;font-weight:700;color:#0369a1;word-break:break-all;text-decoration:none;direction:ltr}
+footer{text-align:center;margin-top:26px;font-size:18px;color:#ffe9a8;line-height:1.9;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+</style><script>
+/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — تطبيق حصتي، النسخ الرسمية على نطاقاته المعتمدة فقط */
+(function(){var ok=['ahmdgbl16.github.io','ahmedgabal.com','www.ahmedgabal.com','localhost','127.0.0.1',''];var h=location.hostname,p=location.protocol;if(p==='capacitor:'||p==='ionic:'||p==='file:'||ok.indexOf(h)>-1)return;document.documentElement.style.display='none';document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div dir="rtl" style="font-family:sans-serif;text-align:center;padding:60px 24px;font-size:22px;line-height:2">هذا التطبيق ملك للمعلم أحمد فتحي أبو جبل<br>وهذه نسخة غير مصرح بها لا تعمل خارج المواقع الرسمية</div>';document.documentElement.style.display='block';});})();
+</script>
+</head><body>
+<div class="aurora"></div>
+<div class="wrap">
+<header>
+<div class="salawat">ﷺ اللهم صلِّ وسلِّم على نبينا محمد ﷺ</div>
+<h1>الاختبارات المركزية المحاكية</h1>
+<p class="sub">لغتي الجميلة والرياضيات — الصف الثالث الابتدائي — الفصل الأول ١٤٤٧هـ</p>
+</header>
+<nav class="tabs">
+<button class="tab lug active" id="tab-lughati" onclick="show('lughati')">📖 لغتي الجميلة<small>١٠ نماذج تفاعلية</small></button>
+<button class="tab mat" id="tab-math" onclick="show('math')">🔢 الرياضيات<small>١٠ نماذج تفاعلية</small></button>
+</nav>
+<section class="panel show" id="panel-lughati"><h2>نماذج لغتي الجميلة — اضغط النموذج لبدء الاختبار</h2><div class="grid" id="grid-lughati"></div></section>
+<section class="panel" id="panel-math"><h2>نماذج الرياضيات — اضغط النموذج لبدء الاختبار</h2><div class="grid" id="grid-math"></div></section>
+<div class="qrbox"><div class="qrt">📱 امسح الباركود لفتح الاختبارات</div><div id="qr"></div>
+<a href="https://ahmdgbl16.github.io/mock-3e/">ahmdgbl16.github.io/mock-3e</a></div>
+<footer>إعداد المعلم: أحمد فتحي أبو جبل<br>رحم الله والديّ وغفر لهما</footer>
+</div>
+<script src="qrcode.js"></script>
+<script>function _0x29d9(_0x464c40,_0x2c1f6f){_0x464c40=_0x464c40-0x129;var _0x19aa57=_0x19aa();var _0x29d9d4=_0x19aa57[_0x464c40];if(_0x29d9['xiVtps']===undefined){var _0x3f40f8=function(_0x13e5d8){var _0xa7df8c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x5e3390='',_0x49a95c='';for(var _0x53d21c=0x0,_0x310c44,_0xd100c6,_0x474be2=0x0;_0xd100c6=_0x13e5d8['charAt'](_0x474be2++);~_0xd100c6&&(_0x310c44=_0x53d21c%0x4?_0x310c44*0x40+_0xd100c6:_0xd100c6,_0x53d21c++%0x4)?_0x5e3390+=String['fromCharCode'](0xff&_0x310c44>>(-0x2*_0x53d21c&0x6)):0x0){_0xd100c6=_0xa7df8c['indexOf'](_0xd100c6);}for(var _0x257a6c=0x0,_0x8d813f=_0x5e3390['length'];_0x257a6c<_0x8d813f;_0x257a6c++){_0x49a95c+='%'+('00'+_0x5e3390['charCodeAt'](_0x257a6c)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x49a95c);};_0x29d9['frrUKc']=_0x3f40f8,_0x29d9['lwHBIF']={},_0x29d9['xiVtps']=!![];}var _0x3f55f6=_0x19aa57[0x0],_0x16cef6=_0x464c40+_0x3f55f6,_0x2487c8=_0x29d9['lwHBIF'][_0x16cef6];return!_0x2487c8?(_0x29d9d4=_0x29d9['frrUKc'](_0x29d9d4),_0x29d9['lwHBIF'][_0x16cef6]=_0x29d9d4):_0x29d9d4=_0x2487c8,_0x29d9d4;}var _0x2aa115=_0x29d9;(function(_0x3e7a2f,_0x261ccb){var _0x2745e1=_0x29d9,_0x1c89d0=_0x3e7a2f();while(!![]){try{var _0x5df153=-parseInt(_0x2745e1(0x12d))/0x1+-parseInt(_0x2745e1(0x135))/0x2*(-parseInt(_0x2745e1(0x13f))/0x3)+parseInt(_0x2745e1(0x134))/0x4*(parseInt(_0x2745e1(0x12a))/0x5)+-parseInt(_0x2745e1(0x12c))/0x6+parseInt(_0x2745e1(0x12b))/0x7*(parseInt(_0x2745e1(0x13d))/0x8)+-parseInt(_0x2745e1(0x12e))/0x9*(parseInt(_0x2745e1(0x133))/0xa)+-parseInt(_0x2745e1(0x13c))/0xb;if(_0x5df153===_0x261ccb)break;else _0x1c89d0['push'](_0x1c89d0['shift']());}catch(_0x555f54){_0x1c89d0['push'](_0x1c89d0['shift']());}}}(_0x19aa,0x2cc55));var hindi=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];function cards(_0x5e3390,_0x49a95c){var _0x41690e=_0x29d9,_0x53d21c=document[_0x41690e(0x140)](_0x5e3390),_0x310c44='';for(var _0xd100c6=0x1;_0xd100c6<=0xa;_0xd100c6++){_0x310c44+=_0x41690e(0x12f)+_0x49a95c+'-'+_0xd100c6+'.html\x22><div\x20class=\x22num\x22>'+hindi[_0xd100c6-0x1]+_0x41690e(0x143)+hindi[_0xd100c6-0x1]+_0x41690e(0x144);}_0x53d21c['innerHTML']=_0x310c44;}cards(_0x2aa115(0x145),'lughati'),cards(_0x2aa115(0x129),_0x2aa115(0x136));function show(_0x474be2){var _0x5e2c8d=_0x2aa115;document[_0x5e2c8d(0x140)](_0x5e2c8d(0x147))[_0x5e2c8d(0x137)][_0x5e2c8d(0x131)](_0x5e2c8d(0x130),_0x474be2===_0x5e2c8d(0x142)),document[_0x5e2c8d(0x140)]('panel-math')[_0x5e2c8d(0x137)][_0x5e2c8d(0x131)](_0x5e2c8d(0x130),_0x474be2==='math'),document['getElementById']('tab-lughati')[_0x5e2c8d(0x137)][_0x5e2c8d(0x131)](_0x5e2c8d(0x138),_0x474be2==='lughati'),document[_0x5e2c8d(0x140)](_0x5e2c8d(0x141))[_0x5e2c8d(0x137)][_0x5e2c8d(0x131)]('active',_0x474be2===_0x5e2c8d(0x136)),window[_0x5e2c8d(0x146)]({'top':0x0,'behavior':'smooth'});}try{var qr=qrcode(0x0,'M');qr[_0x2aa115(0x139)](_0x2aa115(0x13b)),qr[_0x2aa115(0x13e)](),document[_0x2aa115(0x140)]('qr')[_0x2aa115(0x132)]=qr[_0x2aa115(0x13a)]({'cellSize':0x6,'margin':0x8,'scalable':!![]});}catch(_0x257a6c){}function _0x19aa(){var _0x3408e2=['mZK3neTsEurwqG','Bwf0Aa','y2XHC3nmAxn0','ywn0AxzL','ywrKrgf0yq','y3jLyxrLu3zNvgfN','Ahr0Chm6lY9HAg1Kz2jSmtyUz2L0AhvIlMLVl21Vy2STm2uV','mZuXmdqZBfrPuNvA','mte4ndC5mLv6CMnNvq','BwfRzq','mZe4uevvvhrK','z2v0rwXLBwvUDej5swq','DgfIlw1HDgG','BhvNAgf0Aq','pc9KAxy+pgrPDIbJBgfZCZ0IBgjSiJ7yP9Me2yBzHDMi2ldyRca','pc9KAxy+pgrPDIbJBgfZCZ0Iz28IpTIN2kJyR9IJinIN2ytyP9IU2kRyQnIN2leG4PEapc9KAxy+pc9HpG','z3jPzc1SDwDOyxrP','C2nYB2XSvg8','CgfUzwWTBhvNAgf0Aq','z3jPzc1TyxrO','mta3mduWCLjTEhnn','n0HmzKrmyG','mti0nJa4CwvvsgTQ','mZmYmJyZq1rZB21f','mJmZmtu0rurQtg5e','pgeGy2XHC3m9iMnHCMqIigHYzwy9iG','C2HVDW','Dg9Nz2XL','Aw5Uzxjive1m','mtb0B0zLy3y','ndrcz1vyDwu'];_0x19aa=function(){return _0x3408e2;};return _0x19aa();}</script>
+
+<!-- trial15-gate -->
+<div id="trialGate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0c1a10;color:#fff;font-family:system-ui,sans-serif;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="max-width:560px;width:100%;background:#12271a;border:2px solid #c9a227;border-radius:22px;padding:38px 26px;text-align:center;box-sizing:border-box">
+    <div style="font-size:60px">🔒</div>
+    <h2 style="font-size:32px;margin:12px 0;line-height:1.7">تم الوصول إلى الحد الأقصى من الاستخدام المجاني</h2>
+    <p style="font-size:22px;line-height:1.9">للحصول على النسخة الكاملة المفتوحة تواصل مع الرقم</p>
+    <p style="font-size:32px;font-weight:900;direction:ltr;margin:6px 0">00966561309994</p>
+    <p style="font-size:24px;font-weight:800;margin:8px 0">المالك: أحمد فتحي أبو جبل</p>
+    <div style="margin-top:14px">
+      <a href="tel:+966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">📞 اتصال</a>
+      <a href="https://api.whatsapp.com/send?phone=966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">💬 واتساب</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    if(location.protocol === "file:") return;
+    var key = "trial15:" + location.host + location.pathname;
+    var n = parseInt(localStorage.getItem(key) || "0", 10) || 0;
+    n++;
+    localStorage.setItem(key, String(n));
+    if(n > 15){
+      var g = document.getElementById("trialGate");
+      if(g){ g.style.display = "flex"; }
+      document.body.style.overflow = "hidden";
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>
